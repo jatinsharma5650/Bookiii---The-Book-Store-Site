@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registration Page</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 50px auto;
+      padding: 20px;
+      background-color: #fff;
+      border-radius: 5px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+    label {
+      display: block;
+      margin-bottom: 8px;
+    }
+    select, textarea {
+      width: 100%;
+      padding: 8px;
+      margin-bottom: 16px;
+      box-sizing: border-box;
+    }
+    input{
+      padding: 8px;
+      margin-bottom: 16px;
+      box-sizing: border-box;
+    }
+    #name, #email, #password, #dob{
+      width: 100%;
+    }
+    #ab{
+      width: 15%;
+    }
+    button {
+      background-color: #4caf50;
+      color: #fff;
+      padding: 10px;
+      border: none;
+      border-radius: 3px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #45a049;
+    }
+    .error-message {
+      color: red;
+      margin-bottom: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Registration Form</h2>
+    <form id="registrationForm" onsubmit="validateForm(event)">
+      <label for="name">Name:</label>
+      <input type="text" id="name" name="name" required>
+
+      <label for="email">Email:</label>
+      <input type="email" id="email" name="email" required>
+
+      <label for="password">Password:</label>
+      <input type="password" id="password" name="password" required>
+
+      <label>Gender:</label>
+      <div>
+        <label><input type="radio" name="gender" value="male"  id="ab" required> Male</label>
+        <label><input type="radio" name="gender" value="female"  id="ab" required> Female</label>
+        <label><input type="radio" name="gender" value="other"  id="ab" required> Other</label>
+      </div>
+
+      <label>Languages:</label>
+      <div>
+        <label><input type="checkbox" name="language" value="english" id="ab"> English</label>
+        <label><input type="checkbox" name="language" value="hindi" id="ab"> Hindi</label>
+        <label><input type="checkbox" name="language" value="bengali" id="ab"> Bengali</label>
+        <label><input type="checkbox" name="language" value="tamil" id="ab"> Tamil</label>
+      </div>
+
+      <label for="dob">Date of Birth:</label>
+      <input type="date" id="dob" name="dob" required>
+
+      <label for="address">Address:</label>
+      <textarea id="address" name="address" rows="4" required></textarea>
+
+      <div class="error-message" id="error-message"></div>
+
+      <button type="submit">Register</button>
+    </form>
+  </div>
+
+  <script>
+    function validateForm(event) {
+      event.preventDefault();
+
+      var name = document.getElementById("name").value;
+      var email = document.getElementById("email").value;
+      var password = document.getElementById("password").value;
+      var gender = document.querySelector('input[name="gender"]:checked');
+      var languages = document.querySelectorAll('input[name="language"]:checked');
+      var dob = document.getElementById("dob").value;
+      var address = document.getElementById("address").value;
+      var errorMessage = document.getElementById("error-message");
+
+      if (!name) {
+        errorMessage.textContent = "Please enter your name.";
+      } else if (!email) {
+        errorMessage.textContent = "Please enter your email.";
+      } else if (!password) {
+        errorMessage.textContent = "Please enter a password.";
+      } else if (!gender) {
+        errorMessage.textContent = "Please select a gender.";
+      } else if (languages.length === 0) {
+        errorMessage.textContent = "Please select at least one language.";
+      } else {
+        errorMessage.textContent = "";
+        // Perform further actions like submitting the form
+        // For simplicity, we're not doing anything else here.
+        console.log("Form submitted successfully!");
+      }
+    }
+  </script>
+</body>
+</html>

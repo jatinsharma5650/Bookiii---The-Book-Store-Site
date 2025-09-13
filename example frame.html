@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HTML5 Iframe Example</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    header {
+      background-color: #333;
+      padding: 10px;
+      text-align: center;
+      color: white;
+    }
+
+    nav {
+      width: 20%;
+      float: left;
+      background-color: #555;
+      padding: 20px;
+      box-sizing: border-box;
+      height: calc(100vh - 40px); /* Adjust the height as needed */
+    }
+
+    nav a {
+      display: block;
+      color: white;
+      text-decoration: none;
+      padding: 10px;
+      margin-bottom: 5px;
+      background-color: #333;
+      border-radius: 5px;
+    }
+
+    nav a:hover {
+      background-color: #444;
+    }
+
+    main {
+      margin-left: 20%;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+
+    iframe {
+      width: 100%;
+      height: calc(100vh - 40px);
+      border: none;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Your Website</h1>
+  </header>
+
+  <nav>
+    <a href="login.html" target="contentFrame">Login</a>
+    <a href="portfolio.html" target="contentFrame">Portfolio</a>
+    <a href="registration.html" target="contentFrame">Registration</a>
+  </nav>
+
+  <main>
+    <iframe name="contentFrame" src="page1.html"></iframe>
+  </main>
+
+</body>
+</html>
